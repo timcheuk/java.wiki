@@ -1,0 +1,42 @@
+spring security repository
+
+Brand user-authentication 
+
+AppSecurityConfig extends WebSecurityConfigurerAdapter  
+
+Login as two difference user stored in database shared same http security configured on config function
+
++@Configuration
+@EnableWebSecurity
+public class AppSecurityConfig extends WebSecurityConfigurerAdapter{
+	@Autowired
+	private UserDetailsService userDetailService;
+	
+	@Bean
+	public AuthenticationProvider authProvider() {
+		//Database access object 
+		DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+		provider.setUserDetailsService(userDetailService);
+
+		//add bcypt encoder
+		provider.setPasswordEncoder(new BCryptPasswordEncoder());
+		return provider;
+	}
+
+	@Override
+	protected void configure(HttpSecurity http) throws Exception {
+		http
+			.csrf().disable()
+			.authorizeRequests().antMatchers("/login").permitAll()
+			.anyRequest().authenticated()
+			.and()
+			.formLogin()
+			.loginPage("/login").permitAll()
+			.defaultSuccessUrl("/home",true).failureUrl("/login?failed=true")
+			.and()
+			.logout().invalidateHttpSession(true)
+			.clearAuthentication(true)
+			.logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
+			.logoutSuccessUrl("/logout-success").permitAll();
+	}
+}+
