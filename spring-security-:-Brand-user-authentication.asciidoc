@@ -6,9 +6,14 @@ AppSecurityConfig extends WebSecurityConfigurerAdapter
 
 Login as two difference user stored in database shared same http security configured on config function
 
-+@Configuration
+
+----
+@Configuration
 @EnableWebSecurity
+----
+----
 public class AppSecurityConfig extends WebSecurityConfigurerAdapter{
+
 	@Autowired
 	private UserDetailsService userDetailService;
 	
@@ -39,4 +44,4 @@ public class AppSecurityConfig extends WebSecurityConfigurerAdapter{
 			.logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
 			.logoutSuccessUrl("/logout-success").permitAll();
 	}
-}+
+}
